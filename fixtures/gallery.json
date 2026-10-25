@@ -1,0 +1,5 @@
+[
+  {"id": "red", "caption": "a red square", "image": "red.ppm"},
+  {"id": "green", "caption": "a green square", "image": "green.ppm"},
+  {"id": "blue", "caption": "a blue square", "image": "blue.ppm"}
+]

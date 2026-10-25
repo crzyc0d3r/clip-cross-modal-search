@@ -1,0 +1,17 @@
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.venv/
+venv/
+.env
+.env.*
+!.env.example
+*.npz
+*.npy
+*.pt
+*.pth
+*.safetensors
+data/
+artifacts/
+hf_cache/
+*.log
