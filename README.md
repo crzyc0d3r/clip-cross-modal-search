@@ -19,30 +19,20 @@ The implementation uses the actual Transformers CLIP model. There is no alternat
 | `requirements.txt` | Pinned runtime packages; Python 3.12+ is required by the NumPy pin. |
 | `.gitignore` | Excludes model weights, indexes, caches, environments and data artifacts. |
 
-```mermaid
-flowchart LR
-    A[Local images and captions or public dataset] --> B[CLIP processor]
-    B --> C[Image encoder]
-    B --> D[Text encoder]
-    C --> E[Normalized NPZ index]
-    D --> E
-    Q[Text or image query] --> F[Same CLIP encoders]
-    F --> G[Cosine ranking]
-    E --> G
-    G --> H[Image IDs and captions]
-    L[Image and candidate label prompts] --> I[CLIP scaled logits and softmax]
-```
+![CLIP cross-modal search · Architecture and data flow](docs/architecture.svg)
 
 ## Run
 
-Create a Python 3.12+ virtual environment and install the pinned dependencies:
+Use Python 3.12 or newer. Create a virtual environment and activate it
+before installing the pinned dependencies.
 
 ```sh
 python -m venv .venv
+. .venv/bin/activate  # In PowerShell use .\.venv\Scripts\Activate.ps1 instead
 python -m pip install -r requirements.txt
 ```
 
-Activate the environment before the second command (`.venv\Scripts\Activate.ps1` in PowerShell, or `source .venv/bin/activate` on Linux/macOS). CPU is the explicit default. For CUDA, install the matching official PyTorch wheel for your platform and pass `--device cuda` before the subcommand.
+CPU is the explicit default. For CUDA, install the matching official PyTorch wheel for your platform and pass `--device cuda` before the subcommand.
 
 The first model command downloads `openai/clip-vit-base-patch32` model/processor assets from Hugging Face. No API key is required. To use only cached assets, put `--local-files-only` before the subcommand. Network/model failures stop the command.
 
