@@ -1,0 +1,53 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="773" height="701" viewBox="0 0 773 701" role="img" aria-labelledby="title description">
+  <title id="title">CLIP cross-modal search · Architecture and data flow</title>
+  <desc id="description">Local images and captions or public dataset → CLIP processor. CLIP processor → Image encoder. CLIP processor → Text encoder. Image encoder → Normalized NPZ index. Text encoder → Normalized NPZ index. Text or image query → Same CLIP encoders. Same CLIP encoders → Cosine ranking. Normalized NPZ index → Cosine ranking. Cosine ranking → Image IDs and captions. Image and candidate label prompts → CLIP scaled logits and softmax.</desc>
+  <style>
+    svg{--bg:#f8fafc;--outline:#c8d7e6;--surface:#fff;--ink:#102947;--soft:#38516c;--border:#a4b9cf;--inverted:#fff;--slate:#526e8a;--cluster:#eef3f9;--tile:#fff}
+    .blue{color:#255cbd}.green{color:#007569}.violet{color:#6747b3}.amber{color:#aa4d11}.red{color:#af3947}.ink{color:var(--ink)}.gray{color:var(--slate)}
+    .page{fill:var(--bg);stroke:var(--outline);stroke-width:1.8}.panel{fill:var(--cluster);stroke:var(--border);stroke-width:1.5;stroke-dasharray:6 5}
+    .node{fill:var(--surface);stroke:currentColor;stroke-opacity:.62;stroke-width:1.8}
+    text{font-family:"Segoe UI","Helvetica Neue",Arial,sans-serif;text-anchor:middle;font-size:18px;font-weight:600;fill:var(--ink)}
+    .sub{font-size:17px;font-weight:400;fill:var(--soft)}.head{font-size:17px;fill:var(--soft)}.badge{font-size:16px;fill:currentColor}
+    .edge,.glyph{stroke:currentColor;stroke-width:2.65;fill:none;stroke-linecap:round;stroke-linejoin:round}
+    .dash{stroke-dasharray:7 6}.edge-bg{stroke:var(--bg);stroke-width:6;fill:none}.arrow{fill:currentColor;stroke:currentColor;stroke-width:1;stroke-linejoin:round}
+    .well{fill:currentColor;fill-opacity:.10}.pill{fill:var(--tile);stroke:currentColor;stroke-opacity:.36;stroke-width:1.2}
+    .ink .node{fill:var(--ink);stroke:var(--ink)}.ink text{fill:var(--inverted)}.ink use{color:var(--inverted)}.ink .well{fill:var(--inverted);fill-opacity:.15}
+    @media(prefers-color-scheme:dark){
+      svg{--bg:#0e1928;--outline:#344862;--surface:#1a2b41;--ink:#e2efff;--soft:#c4d4e9;--border:#526b88;--inverted:#10213a;--slate:#a3bad2;--cluster:#132235;--tile:#14243a}
+      .blue{color:#94baff}.green{color:#64dfc6}.violet{color:#c4adff}.amber{color:#ffbc7f}.red{color:#ff9eac}
+    }
+  </style>
+  <defs>
+    <g id="i-check" class="glyph"><circle cx="24" cy="24" r="20"/><path d="m14 24 7 7 14-15"/></g>
+    <g id="i-chip" class="glyph"><rect x="9" y="9" width="30" height="30" rx="5"/><path d="M17 17h14v14H17ZM17 3v6m14-6v6m-14 30v6m14-6v6M3 17h6m-6 14h6m30-14h6m-6 14h6"/></g>
+    <g id="i-doc" class="glyph"><path d="M10 4h19l9 9v31H10zM28 4v11h10M16 22h15M16 29h15M16 36h9"/></g>
+    <g id="i-filter" class="glyph"><path d="M4 7h40L29 25v13l-10 5V25ZM12 16h24"/></g>
+    <g id="i-grid" class="glyph"><rect x="5" y="5" width="38" height="38" rx="5"/><path d="M5 17h38M5 30h38M18 5v38m13-38v38"/></g>
+    <g id="i-rank" class="glyph"><path d="M6 9h36M6 24h26M6 39h15" stroke-width="6"/></g>
+    <g id="i-search" class="glyph"><circle cx="20" cy="20" r="15"/><path d="M31 31l13 13M13 21l4 4 10-11"/></g>
+  </defs>
+  <rect x="1" y="1" width="771" height="699" rx="22" class="page"/>
+  <g transform="translate(26 26)">
+    <g class="gray"><path d="M215,76.32 C215,87.25 215,99.34 215,110.8" class="edge-bg"/><path d="M215,76.32 C215,87.25 215,99.34 215,110.8" class="edge"/><polygon class="arrow" points="218.6,110.6 215,120.9 211.39,110.6"/></g>
+    <g class="gray"><path d="M182.6,193.26 C170.88,205.3 157.47,219.08 145.03,231.84" class="edge-bg"/><path d="M182.6,193.26 C170.88,205.3 157.47,219.08 145.03,231.84" class="edge"/><polygon class="arrow" points="147.84,234.13 138.07,238.99 142.67,229.1"/></g>
+    <g class="gray"><path d="M247.39,193.26 C259.12,205.3 272.53,219.08 284.97,231.84" class="edge-bg"/><path d="M247.39,193.26 C259.12,205.3 272.53,219.08 284.97,231.84" class="edge"/><polygon class="arrow" points="287.33,229.1 291.93,238.99 282.16,234.13"/></g>
+    <g class="gray"><path d="M164.18,310.45 C185.75,322.25 210.23,335.63 232.7,347.92" class="edge-bg"/><path d="M164.18,310.45 C185.75,322.25 210.23,335.63 232.7,347.92" class="edge"/><polygon class="arrow" points="234.18,344.62 241.49,352.73 230.72,350.95"/></g>
+    <g class="gray"><path d="M320.7,310.3 C318.87,319.96 316.84,330.69 314.89,341.02" class="edge-bg"/><path d="M320.7,310.3 C318.87,319.96 316.84,330.69 314.89,341.02" class="edge"/><polygon class="arrow" points="318.48,341.4 313.03,350.85 311.4,340.06"/></g>
+    <g class="gray"><path d="M595,310.3 C595,319.85 595,330.45 595,340.67" class="edge-bg"/><path d="M595,310.3 C595,319.85 595,330.45 595,340.67" class="edge"/><polygon class="arrow" points="598.6,340.48 595,350.78 591.39,340.48"/></g>
+    <g class="gray"><path d="M551.49,423.3 C536.79,434.55 520.19,447.27 504.73,459.1" class="edge-bg"/><path d="M551.49,423.3 C536.79,434.55 520.19,447.27 504.73,459.1" class="edge"/><polygon class="arrow" points="507.22,461.73 496.85,465.13 502.84,456.01"/></g>
+    <g class="gray"><path d="M349.2,423.3 C363.87,434.61 380.44,447.38 395.85,459.26" class="edge-bg"/><path d="M349.2,423.3 C363.87,434.61 380.44,447.38 395.85,459.26" class="edge"/><polygon class="arrow" points="397.75,456.17 403.71,465.31 393.35,461.88"/></g>
+    <g class="gray"><path d="M450,536.3 C450,545.85 450,556.44 450,566.66" class="edge-bg"/><path d="M450,536.3 C450,545.85 450,556.44 450,566.66" class="edge"/><polygon class="arrow" points="453.6,566.48 450,576.78 446.39,566.48"/></g>
+    <g class="gray"><path d="M547,76.32 C547,85.96 547,96.5 547,106.72" class="edge-bg"/><path d="M547,76.32 C547,85.96 547,96.5 547,106.72" class="edge"/><polygon class="arrow" points="550.6,106.57 547,116.87 543.39,106.57"/></g>
+    <g class="ink"><rect class="node" x="62.5" y="0" width="305" height="76" rx="14"/><circle class="well" cx="93.5" cy="38" r="20"/><use xlink:href="#i-grid" transform="translate(80.3,24.8) scale(.55)"/><text x="236" y="32.5" class="main">Local images and captions</text><text x="236" y="55.5" class="main">or public dataset</text></g>
+    <g class="violet"><rect class="node" x="113" y="125" width="204" height="68" rx="14"/><circle class="well" cx="144" cy="159" r="20"/><use xlink:href="#i-chip" transform="translate(130.8,145.8) scale(.55)"/><text x="236" y="165" class="main">CLIP processor</text></g>
+    <g class="violet"><rect class="node" x="0" y="242" width="206" height="68" rx="14"/><circle class="well" cx="31" cy="276" r="20"/><use xlink:href="#i-chip" transform="translate(17.8,262.8) scale(.55)"/><text x="124" y="282" class="main">Image encoder</text></g>
+    <g class="violet"><rect class="node" x="232.5" y="242" width="189" height="68" rx="14"/><circle class="well" cx="263.5" cy="276" r="20"/><use xlink:href="#i-chip" transform="translate(250.3,262.8) scale(.55)"/><text x="348" y="282" class="main">Text encoder</text></g>
+    <g class="blue"><rect class="node" x="170" y="355" width="272" height="68" rx="14"/><circle class="well" cx="201" cy="389" r="20"/><use xlink:href="#i-filter" transform="translate(187.8,375.8) scale(.55)"/><text x="327" y="395" class="main">Normalized NPZ index</text></g>
+    <g class="ink"><rect class="node" x="469.5" y="242" width="251" height="68" rx="14"/><circle class="well" cx="500.5" cy="276" r="20"/><use xlink:href="#i-search" transform="translate(487.3,262.8) scale(.55)"/><text x="616" y="282" class="main">Text or image query</text></g>
+    <g class="violet"><rect class="node" x="469.5" y="355" width="251" height="68" rx="14"/><circle class="well" cx="500.5" cy="389" r="20"/><use xlink:href="#i-chip" transform="translate(487.3,375.8) scale(.55)"/><text x="616" y="395" class="main">Same CLIP encoders</text></g>
+    <g class="green"><rect class="node" x="347.5" y="467.99" width="205" height="68" rx="14"/><circle class="well" cx="378.5" cy="501.99" r="20"/><use xlink:href="#i-rank" transform="translate(365.3,488.79) scale(.55)"/><text x="471" y="507.99" class="main">Cosine ranking</text></g>
+    <g class="green"><rect class="node" x="310" y="580.99" width="280" height="68" rx="14"/><circle class="well" cx="341" cy="614.99" r="20"/><use xlink:href="#i-check" transform="translate(327.8,601.79) scale(.55)"/><text x="471" y="620.99" class="main">Image IDs and captions</text></g>
+    <g class="ink"><rect class="node" x="394" y="0" width="306" height="76" rx="14"/><circle class="well" cx="425" cy="38" r="20"/><use xlink:href="#i-doc" transform="translate(411.8,24.8) scale(.55)"/><text x="568" y="32.5" class="main">Image and candidate label</text><text x="568" y="55.5" class="main">prompts</text></g>
+    <g class="green"><rect class="node" x="414.5" y="121" width="265" height="76" rx="14"/><circle class="well" cx="445.5" cy="159" r="20"/><use xlink:href="#i-check" transform="translate(432.3,145.8) scale(.55)"/><text x="568" y="153.5" class="main">CLIP scaled logits and</text><text x="568" y="176.5" class="main">softmax</text></g>
+  </g>
+</svg>
